@@ -65,13 +65,14 @@
   picker.onchange=()=>region(picker.value);
   all('.slide-region button').forEach((el,i)=>el.onclick=()=>region(picker.options[(picker.selectedIndex+(i?1:-1)+list.length)%list.length].value));
   region(picker.value);
-  if(mode==='entreprise'){q('.hy-territories p').textContent='Dans quel territoire souhaitez-vous réunir des professionnels de santé ?';q('.collective-lead').textContent='Explorez les métiers et les régions de notre réseau pour construire votre panel ou trouver un expert.';q('.vet-line a').href='contact.html?besoin=expertise-a-la-demande';q('.vet-line a').firstChild.textContent='Mobiliser des vétérinaires'}
+  if(mode==='entreprise'){q('.hy-territories p').textContent='Dans quel territoire souhaitez-vous réunir des professionnels de santé ?';q('.collective-lead').textContent='Explorez les métiers et les régions de notre réseau pour construire votre panel ou trouver un expert.'}
  }
  const form=q('#project-form');
  if(form){
   const els=form.elements;
   if([...els.besoin.options].some(o=>o.value===params.get('besoin')))els.besoin.value=params.get('besoin');
   const country=new Map([['espagne','Espagne'],['italie','Italie'],['allemagne','Allemagne'],['quebec','Québec'],['royaume-uni','Royaume-Uni']]).get(params.get('pays'));
+  if(params.get('public')==='vet')els.message.value='Je souhaite mobiliser des vétérinaires pour ';
   if(country)els.message.value='Territoire souhaité : '+country+'\n';
   const review=q('.ready'),copy=q('.copy'),draft=q('textarea',review);
   form.onsubmit=e=>{
