@@ -1,0 +1,10 @@
+(()=>{const assetUrl=name=>"assets/"+name;  const voices=[
+    {name:'Dr Anne-Sophie Darrigade',role:'Dermatologue et allergologue',quote:'Aujourd’hui, je veux conjuguer médecine, entrepreneuriat et innovation.',context:'Une rencontre avec Solène, puis une mission de formation auprès de confrères dermatologues.',image:'portrait-anne-sophie.webp',crop:'anne-crop',universe:'SANTÉ HUMAINE'},
+    {name:'Sophie Reynaud',role:'Sage-femme',quote:'La santé des femmes est au cœur de mon engagement.',context:'Un engagement en santé des femmes, partagé dans son portrait de la communauté.',image:'portrait-sophie.webp',crop:'sophie-crop',universe:'SANTÉ HUMAINE'},
+    {name:'Grégory Santaner',role:'Vétérinaire · Fondateur de VetoNetwork',quote:'Les professionnels de la santé animale ont une connaissance terrain au quotidien dans leurs cliniques.',context:'Un regard de praticien et de partenaire sur l’innovation en santé animale.',image:'portrait-gregory.webp',crop:'gregory-crop',universe:'SANTÉ ANIMALE'}
+  ];
+  let voiceIndex=0;
+  function setVoice(index){voiceIndex=(index+voices.length)%voices.length;const v=voices[voiceIndex];document.getElementById('voice-quote').textContent=v.quote;document.getElementById('voice-name').textContent=v.name;document.getElementById('voice-role').textContent=v.role;document.getElementById('voice-context').textContent=v.context;document.getElementById('voice-universe').textContent=v.universe;document.getElementById('voice-index').textContent=String(voiceIndex+1).padStart(2,'0');const img=document.getElementById('voice-image');img.src=assetUrl(v.image);img.alt=v.name;document.getElementById('voice-portrait').className='voice-portrait portrait-crop '+v.crop;}
+  document.getElementById('voice-prev').addEventListener('click',()=>setVoice(voiceIndex-1));document.getElementById('voice-next').addEventListener('click',()=>setVoice(voiceIndex+1));
+
+})();
